@@ -5,18 +5,16 @@ name: Test image generation
 
 on:
   push:
-    branches: ["main"]
+    branches: ["master"]
   pull_request:
-    branches: ["main"]
+    branches: ["master"]
 
 jobs:
   build:
-    runs-on: ${{ matrix.os }}
+    runs-on: ${{ github.event.pull_request && github.event.pull_request.head.repo.full_name != github.repository && 'ubuntu-latest' || 'kyora-4x8' }}
 
     strategy:
-      fail-fast: false
       matrix:
-        os: [ubuntu-latest, kyora-4x8]
         node-version: [20.x]
         # See supported Node.js release schedule at https://nodejs.org/en/about/releases/
 
