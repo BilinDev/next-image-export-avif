@@ -11,7 +11,10 @@ on:
 
 jobs:
   build:
-    runs-on: ubuntu-latest
+    runs-on: ${{ github.event.pull_request && github.event.pull_request.head.repo.full_name != github.repository && 'ubuntu-latest' || 'kyora-4x8' }}
+
+    env:
+      PLAYWRIGHT_DOWNLOAD_HOST: ""
 
     strategy:
       matrix:
